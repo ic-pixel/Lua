@@ -1,0 +1,112 @@
+=======
+              LUAU STUDY GUIDE (ROBLOX LUA)
+===============================================================
+Study Date: 04/03/2026 (April 3rd, 2026)
+Subject: Core Language Concepts
+-------------------------------------------------------------------------------
+
+1. VARIABLES AND DATA TYPES
+---------------------------
+Variables store data. In Roblox, always prefer using 'local' so the variable 
+is only created where it is needed (improves performance).
+
+local name = "Robloxian"     -- String (Text)
+local age = 15               -- Number
+local isAlive = true         -- Boolean (True or False)
+local wallet = nil           -- Nil (Empty/Null)
+
+
+2. MATH AND LOGICAL OPERATORS
+---------------------
+-- Basic Math: +, -, *, /, % (modulo/remainder)
+local sum = 10 + 5 
+
+-- Comparison: == (equal to), ~= (not equal to), >, <, >=, <=
+local isEqual = (10 == 10) -- true
+
+-- Logical: and, or, not
+local canEnter = (age >= 13) and isAlive
+
+
+3. CONDITIONAL STATEMENTS (IF / ELSE)
+-----------------------------------
+Controls the flow of your script based on conditions.
+
+local score = 50
+
+if score >= 100 then
+    print("You won the game!")
+elseif score >= 50 then
+    print("You are halfway there!")
+else
+    print("Keep trying.")
+end
+
+
+4. FUNCTIONS
+------------
+Reusable blocks of code that perform a specific task.
+
+-- Declaring the function
+local function addNumbers(num1, num2)
+    local result = num1 + num2
+    return result
+end
+
+-- Calling the function
+local total = addNumbers(10, 20) -- total will be 30
+
+
+5. LOOPS
+--------
+Used to repeat a block of code multiple times.
+
+-- FOR Loop (Counts from 1 to 5)
+for i = 1, 5 do
+    print("Count: " .. i)
+end
+
+-- WHILE Loop (Runs as long as the condition is true)
+local counter = 0
+while counter < 3 do
+    counter = counter + 1
+    task.wait(1) -- Waits 1 second (Crucial in Roblox to prevent freezing)
+end
+
+
+6. TABLES (ARRAYS / DICTIONARIES)
+-----------------------------
+Structures used to store multiple values together.
+
+-- Array (Ordered List)
+local tools = {"Sword", "Shield", "Potion"}
+print(tools[1]) -- In Lua, arrays start at index 1 (Prints "Sword")
+
+-- Dictionary (Key-Value pairs)
+local item = {
+    Name = "Fire Sword",
+    Damage = 25,
+    Rarity = "Legendary"
+}
+print(item.Damage) -- Prints 25
+
+
+7. ROBLOX-SPECIFIC CONCEPTS (THE BASICS)
+----------------------------------------
+-- What 'script' and 'Parent' mean:
+local part = script.Parent -- References the object holding this script
+
+-- Changing properties:
+part.Anchored = true
+part.Transparency = 0.5
+
+-- Events and Connections (e.g., When someone touches the part):
+local function onTouch(otherPart)
+    print("The part was touched by: " .. otherPart.Name)
+end
+
+part.Touched:Connect(onTouch)
+
+-----------------------------------------------------------
+End of basic concepts fil
+======================================================
